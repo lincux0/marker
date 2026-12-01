@@ -417,6 +417,8 @@ html[data-reduced-motion="true"] .marker-toolbar { transition: none; }
 
 /* Draw column rules on the whole row, so wrapped cells cannot leave gaps. */
 #editor .cm-md-table-row {
+  /* Flex items keep wrapped cell geometry aligned with CodeMirror's coordinate mapping. */
+  display: flex;
   padding: 0;
   border: 1px solid var(--editor-border);
   border-top: 0;
@@ -429,7 +431,7 @@ html[data-reduced-motion="true"] .marker-toolbar { transition: none; }
 #editor .cm-md-table-header { background-color: color-mix(in srgb, var(--editor-accent-soft) 40%, var(--editor-paper)); border-top: 1px solid var(--editor-border); border-radius: 8px 8px 0 0; font-weight: 650; }
 #editor .cm-md-table-last { border-radius: 0 0 8px 8px; }
 #editor .cm-md-table-header.cm-md-table-last { border-radius: 8px; }
-#editor .cm-md-table-cell { display: inline-block; box-sizing: border-box; width: calc(100% / var(--table-columns, 1)); min-height: 2.5em; padding: .55em .6em; overflow-wrap: anywhere; vertical-align: top; }
+#editor .cm-md-table-cell { display: block; box-sizing: border-box; flex: 1; min-width: 0; min-height: 2.5em; padding: .55em .6em; overflow-wrap: anywhere; }
 #editor .cm-md-table-align-left { text-align: left; }
 #editor .cm-md-table-align-center { text-align: center; }
 #editor .cm-md-table-align-right { text-align: right; }
